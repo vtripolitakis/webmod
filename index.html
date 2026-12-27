@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101210">
+    <meta name="description" content="A browser-based tracker module player for ProTracker and Impulse Tracker files.">
+    <title>WebMod • Tracker Player</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div><div class="wordmark">webmod<span>.</span></div><div class="tagline">TRACKER MODULE PLAYER</div></div>
+        </div>
+        <button id="open-file" class="open-button" type="button"><span data-icon="folder"></span> Open module <kbd>O</kbd></button>
+        <input id="file-input" type="file" accept=".mod,.it,audio/x-mod,audio/x-it" hidden>
+      </div>
+    </header>
+
+    <main class="shell workspace">
+      <section class="card player" aria-labelledby="module-title">
+        <div class="player-top">
+          <div class="track-art" aria-hidden="true">
+            <div class="art-corner top-left"></div><div class="art-corner top-right"></div>
+            <div class="art-corner bottom-left"></div><div class="art-corner bottom-right"></div>
+            <div class="art-disc"><div></div></div>
+          </div>
+          <div class="track-info">
+            <div class="track-label"><span class="live-dot"></span><span id="status" role="status">NO MODULE</span></div>
+            <h1 id="module-title">Open a module</h1>
+            <div id="track-meta" class="track-meta" hidden><span id="file-name"></span><span class="meta-dot"></span><span id="format"></span></div>
+          </div>
+          <div class="scope" aria-hidden="true">
+            <div class="scope-label"><span><i></i> SIGNAL</span><span id="scope-mode">STEREO</span></div>
+            <canvas id="scope"></canvas>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="buttons">
+            <button type="button" class="icon-button" id="previous" aria-label="Previous order" title="Previous order" data-icon="previous" data-module disabled></button>
+            <button type="button" class="play-button" id="play" aria-label="Play" title="Play (Space)" data-icon="play" data-module disabled></button>
+            <button type="button" class="icon-button" id="stop" aria-label="Stop" title="Stop" data-icon="stop" data-module disabled></button>
+            <button type="button" class="icon-button" id="next" aria-label="Next order" title="Next order" data-icon="next" data-module disabled></button>
+          </div>
+          <div class="scrubber">
+            <time id="elapsed">0:00</time><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Playback position" data-module disabled><time id="duration">0:00</time>
+          </div>
+          <div class="transport-options">
+            <button type="button" class="icon-button" id="repeat" aria-label="Repeat module" aria-pressed="false" title="Repeat module" data-icon="repeat"></button>
+            <div class="volume-control">
+              <button type="button" class="icon-button" id="volume-toggle" aria-label="Mute output" aria-pressed="false" data-icon="volume" title="Mute output"></button>
+              <input id="volume" type="range" min="0" max="100" value="75" aria-label="Volume">
+            </div>
+          </div>
+        </div>
+        <div class="error" id="error" role="alert" hidden></div>
+      </section>
+
+      <div class="workbench">
+        <section class="card patterns" aria-labelledby="pattern-heading">
+          <div class="panel-header">
+            <h2 id="pattern-heading"><span data-icon="grid"></span> Pattern view</h2>
+            <button type="button" class="follow" id="follow" aria-pressed="true" title="Follow playhead"><span class="switch"></span> Follow</button>
+          </div>
+          <div class="sequence">
+            <span class="field-label">ORDER</span>
+            <div class="orders" id="orders" aria-label="Pattern order"></div>
+            <button type="button" class="icon-button order-scroll" id="order-scroll" data-icon="chevron" aria-label="Scroll order list" title="Scroll order list" data-module disabled></button>
+          </div>
+          <div class="tracker" id="tracker" tabindex="0" aria-label="Pattern rows">
+            <div class="pattern-grid" id="pattern-grid"><p class="pattern-empty">Patterns appear here after you open a module.</p></div>
+          </div>
+          <div class="pattern-footer">
+            <span>PATTERN <b id="pattern-number">—</b></span><span class="divider"></span><span>ROW <b id="row-number">—</b></span>
+            <span class="tempo"><b id="bpm">—</b> BPM <span class="divider"></span> <b id="speed">—</b> SPEED</span>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="Module controls and samples">
+          <section class="card mixer" aria-labelledby="mixer-heading">
+            <div class="panel-header"><h2 id="mixer-heading"><span data-icon="sliders"></span> Channel mixer</h2><span class="field-label" id="channel-count">—</span></div>
+            <div id="channels" class="channels"></div>
+          </section>
+          <section class="card samples" aria-labelledby="samples-heading">
+            <div class="panel-header"><h2 id="samples-heading"><span data-icon="layers"></span> Samples</h2><span class="field-label" id="sample-count">—</span></div>
+            <div id="samples" class="sample-list" tabindex="0" aria-label="Module samples"></div>
+          </section>
+          <button type="button" id="drop-zone" class="drop-zone" aria-label="Open or drop a module file">
+            <span class="drop-icon" data-icon="upload"></span>
+            <span><strong>Drop a module here</strong><small>ProTracker MOD or Impulse Tracker IT</small></span>
+            <span class="drop-arrow" data-icon="chevron"></span>
+          </button>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <div class="shortcuts"><span><kbd>Space</kbd> Play / pause</span><span><kbd>O</kbd> Open module</span></div>
+        <span class="local-label"><span data-icon="lock"></span> Local playback</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
