@@ -174,9 +174,11 @@ h2 svg { width: 15px; height: 15px; }
 .drop-arrow svg { width: 13px; height: 13px; }
 body.dragging .workspace { outline: 1px dashed var(--lime-dark); outline-offset: 5px; border-radius: 11px; }
 
-.footer { min-height: 49px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--dim); font-size: 11px; }
-.shortcuts, .shortcuts > span, .local-label { display: flex; align-items: center; gap: 6px; }
+.footer { min-height: 49px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: var(--dim); font-size: 11px; }
+.shortcuts, .shortcuts > span, .local-label, .footer-meta { display: flex; align-items: center; gap: 6px; }
 .shortcuts { gap: 15px; }
+.footer-meta { gap: 12px; }
+.footer-meta a { color: var(--muted); }
 kbd { display: inline-grid; place-items: center; min-width: 17px; height: 17px; padding: 0 3px; border: 1px solid #333b2f; border-radius: 3px; background: #1c211a; color: #a7b49e; font: 10px/1 var(--mono); }
 .local-label svg { width: 13px; height: 13px; }
 
